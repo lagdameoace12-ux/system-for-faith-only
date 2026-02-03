@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System like move it for faith only</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #1d2671, #c33764);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .box {
+      background: rgba(255,255,255,0.15);
+      padding: 30px;
+      border-radius: 20px;
+      width: 350px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 20px;
+      border: none;
+      margin: 10px 0;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 25px;
+      border: none;
+      background: #ffcc70;
+      color: #333;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .dashboard {
+      display: none;
+      width: 100%;
+      max-width: 900px;
+      padding: 20px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.15);
+      padding: 25px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .stats {
+      font-size: 22px;
+      margin: 10px 0;
+    }
+
+    .logout {
+      background: #ff4d6d;
+      color: white;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LOGIN -->
+  <div class="box" id="loginBox">
+    <h1>🔐 Login </h1>
+    <p>Faith only allowed</p>
+
+    <input type="text" id="username" placeholder="Username" />
+    <input type="password" id="password" placeholder="Password" />
+    <button onclick="login()">Login</button>
+
+    <p id="error" style="color:#ffb3b3;"></p>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="dashboard" id="dashboard">
+    <h1>🔥 MOVE IT</h1>
+
+    <div class="cards">
+      <div class="card">
+        <h3>🏃 Daily Moves</h3>
+        <div class="stats" id="moves">0</div>
+        <button onclick="addMove()">Move</button>
+      </div>
+
+      <div class="card">
+        <h3>🔥 Streak</h3>
+        <div class="stats" id="streak">0</div>
+        <button onclick="addStreak()">Keep Streak</button>
+      </div>
+
+      <div class="card">
+        <h3>💪 Workouts</h3>
+        <button onclick="completeWorkout()">Complete Workout</button>
+      </div>
+    </div>
+
+    <button class="logout" onclick="logout()">Logout</button>
+  </div>
+
+  <script>
+    // SINGLE USER CREDENTIALS
+    const FIXED_USER = "faith";
+    const FIXED_PASS = "12345";
+
+    let moves = Number(localStorage.getItem("moves")) || 0;
+    let streak = Number(localStorage.getItem("streak")) || 0;
+
+    function login() {
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+
+      if (user === FIXED_USER && pass === FIXED_PASS) {
+        localStorage.setItem("loggedIn", "true");
+        showDashboard();
+      } else {
+        document.getElementById("error").innerText = "❌ Invalid credentials";
+      }
+    }
+
+    function showDashboard() {
+      document.getElementById("loginBox").style.display = "none";
+      document.getElementById("dashboard").style.display = "block";
+      updateStats();
+    }
+
+    function logout() {
+      localStorage.removeItem("loggedIn");
+      location.reload();
+    }
+
+    function addMove() {
+      moves++;
+      localStorage.setItem("moves", moves);
+      updateStats();
+    }
+
+    function addStreak() {
+      streak++;
+      localStorage.setItem("streak", streak);
+      updateStats();
+    }
+
+    function completeWorkout() {
+      alert("Workout completed 💥");
+      addMove();
+    }
+
+    function updateStats() {
+      document.getElementById("moves").innerText = moves;
+      document.getElementById("streak").innerText = streak;
+    }
+
+    // AUTO LOGIN
+    if (localStorage.getItem("loggedIn") === "true") {
+      showDashboard();
+    }
+  </script>
+
+</body>
+</html>
